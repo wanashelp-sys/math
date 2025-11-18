@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>التواصل | معمل سلمى - المعلمة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- خط عربي -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap RTL للأدوات الجاهزة فقط -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      /* ألوان الهوية (Flat) */
+      --brand-primary: #00BCD4;        /* تركوازي رئيسي */
+      --brand-primary-dark: #0097A7;   /* تركوازي أغمق بسيط */
+      --brand-secondary: #7C4DFF;      /* بنفسجي */
+      --brand-accent-pink: #FF6FB5;    /* وردي */
+      --accent-yellow: #FFE48F;        /* أصفر هادئ */
+      --accent-yellow-strong: #FACC15; /* أصفر أوضح */
+      --accent-green: #4ADE80;         /* أخضر ناعم */
+      --accent-red: #FB7185;           /* أحمر/وردي للتنبيه */
+
+      /* خلفيات */
+      --bg-page: #F9FBFF;
+      --bg-card: #FFFFFF;
+      --bg-card-soft: #F3F6FF;
+
+      /* نصوص */
+      --text-main: #0F172A;
+      --text-soft: #64748B;
+
+      /* حدود وظلال */
+      --border-soft: #E2E8F0;
+      --shadow-soft: 0 12px 30px rgba(15,23,42,0.10);
+
+      /* زوايا */
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      padding:0;
+      font-family:"Tajawal",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background-color: var(--bg-page);
+      min-height:100vh;
+      color:var(--text-main);
+    }
+
+    /* الحاوية العامة */
+    .dashboard-container{
+      min-height:100vh;
+      padding:20px;
+    }
+    @media (min-width:992px){
+      .dashboard-container{padding:32px;}
+    }
+
+    .dashboard-shell{
+      max-width:1200px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:row-reverse; /* RTL – القائمة في اليمين */
+      gap:16px;
+    }
+    @media (max-width:992px){
+      .dashboard-shell{
+        max-width:100%;
+      }
+    }
+
+    .dashboard-main{
+      flex:1;
+    }
+
+    .dashboard-wrapper{
+      background: var(--bg-card);
+      border-radius:32px;
+      box-shadow:var(--shadow-soft);
+      border:1px solid rgba(148,163,184,0.18);
+      padding:18px 16px 22px;
+      min-height:100%;
+    }
+    @media (min-width:992px){
+      .dashboard-wrapper{padding:24px 24px 30px;}
+    }
+    @media (max-width:768px){
+      .dashboard-container{
+        padding:0;
+      }
+      .dashboard-wrapper{
+        border-radius:0;
+        box-shadow:none;
+        border:none;
+        padding:14px 12px 20px;
+      }
+    }
+
+    /* الهيدر */
+    .dashboard-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:18px;
+      padding-bottom:10px;
+      border-bottom:1px solid rgba(226,232,240,0.9);
+    }
+
+    .brand-section{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .brand-logo{
+      width:36px;
+      height:36px;
+      border-radius:14px;
+      background: var(--brand-primary);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      font-size:18px;
+      color:#fff;
+      box-shadow:0 8px 20px rgba(0,188,212,0.4);
+      position:relative;
+      overflow:hidden;
+    }
+    .brand-logo::after{
+      content:"";
+      position:absolute;
+      width:12px;
+      height:12px;
+      border-radius:999px;
+      border:2px solid rgba(248,250,252,0.7);
+      top:3px;
+      right:5px;
+      opacity:.85;
+    }
+
+    .brand-info{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .brand-title{
+      font-size:18px;
+      font-weight:800;
+      color:#020617;
+      letter-spacing:.02em;
+    }
+    .brand-subtitle{
+      font-size:13px;
+      color:var(--text-soft);
+    }
+
+    /* زر القائمة للجوال */
+    .sidebar-toggle{
+      border:none;
+      background:var(--bg-card);
+      width:38px;
+      height:38px;
+      border-radius:14px;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
+      box-shadow:0 8px 20px rgba(148,163,184,0.35);
+      cursor:pointer;
+    }
+    @media (max-width:992px){
+      .sidebar-toggle{
+        display:inline-flex;
+      }
+    }
+
+    .user-section{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      position:relative;
+    }
+
+    .notification-wrapper{
+      position:relative;
+    }
+
+    .icon-btn{
+      border:none;
+      background:var(--bg-card);
+      width:40px;
+      height:40px;
+      border-radius:16px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-size:18px;
+      position:relative;
+      transition:all .2s ease;
+      box-shadow:0 8px 20px rgba(148,163,184,0.35);
+      cursor:pointer;
+    }
+    .icon-btn:hover{
+      transform:translateY(-1px);
+      box-shadow:0 12px 26px rgba(148,163,184,0.45);
+    }
+    .notification-badge{
+      position:absolute;
+      top:4px;
+      left:6px;
+      background:var(--accent-red);
+      color:#fff;
+      font-size:10px;
+      padding:1px 5px;
+      border-radius:999px;
+      box-shadow:0 0 0 2px #fff;
+    }
+
+    .user-chip{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:var(--bg-card-soft);
+      padding:4px 10px 4px 6px;
+      border-radius:var(--radius-pill);
+      border:1px solid rgba(148,163,184,0.5);
+      box-shadow:0 8px 22px rgba(148,163,184,0.3);
+    }
+    .user-avatar{
+      width:32px;
+      height:32px;
+      border-radius:999px;
+      background: var(--brand-accent-pink);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:17px;
+      color:#fff;
+    }
+    .user-info{
+      display:flex;
+      flex-direction:column;
+      line-height:1.1;
+    }
+    .user-name{
+      font-size:13px;
+      font-weight:700;
+      color:#0f172a;
+    }
+    .user-role{
+      font-size:11px;
+      color:var(--text-soft);
+    }
+
+    /* نافذة الإشعارات المنبثقة */
+    .notification-panel{
+      position:absolute;
+      top:46px;
+      right:0;
+      width:260px;
+      background:var(--bg-card);
+      border-radius:18px;
+      box-shadow:0 14px 35px rgba(15,23,42,0.28);
+      border:1px solid rgba(226,232,240,0.98);
+      padding:10px 10px 8px;
+      display:none;
+      z-index:1200;
+    }
+    .notification-wrapper.open .notification-panel{
+      display:block;
+    }
+    .notification-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:6px;
+    }
+    .notification-title{
+      font-size:13px;
+      font-weight:700;
+      color:#020617;
+    }
+    .notification-count{
+      font-size:11px;
+      color:var(--text-soft);
+    }
+    .notification-list{
+      list-style:none;
+      margin:0;
+      padding:0;
+      max-height:220px;
+      overflow-y:auto;
+      scrollbar-width:thin;
+    }
+    .notification-list::-webkit-scrollbar{
+      width:5px;
+    }
+    .notification-list::-webkit-scrollbar-thumb{
+      background:rgba(148,163,184,0.8);
+      border-radius:999px;
+    }
+    .notification-item{
+      padding:6px 4px;
+      border-bottom:1px dashed rgba(226,232,240,0.9);
+      font-size:12px;
+      color:var(--text-soft);
+    }
+    .notification-item:last-child{
+      border-bottom:none;
+    }
+    .notification-meta{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:2px;
+      font-size:10px;
+      color:#94a3b8;
+    }
+    .notification-tag{
+      padding:1px 6px;
+      border-radius:999px;
+      background:rgba(239,246,255,0.9);
+      border:1px solid rgba(191,219,254,0.9);
+      font-size:10px;
+      color:#1d4ed8;
+    }
+    .notification-footer{
+      margin-top:6px;
+      text-align:center;
+      font-size:11px;
+    }
+    .notification-footer a{
+      color:var(--brand-primary-dark);
+      text-decoration:none;
+    }
+    .notification-footer a:hover{text-decoration:underline;}
+
+    /* القائمة الجانبية */
+    .dashboard-sidebar{
+      width:240px;
+      background:var(--bg-card);
+      border-radius:24px;
+      border:1px solid rgba(148,163,184,0.25);
+      box-shadow:0 14px 35px rgba(148,163,184,0.25);
+      padding:16px 14px;
+      height:100%;
+    }
+
+    .sidebar-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:16px;
+      padding-bottom:10px;
+      border-bottom:1px solid var(--border-soft);
+    }
+
+    .sidebar-brand{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .sidebar-logo{
+      width:32px;
+      height:32px;
+      border-radius:12px;
+      background:var(--brand-primary);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:800;
+      font-size:18px;
+    }
+    .sidebar-title{
+      font-size:14px;
+      font-weight:700;
+      color:#020617;
+    }
+
+    .sidebar-close{
+      border:none;
+      background:var(--bg-card-soft);
+      width:30px;
+      height:30px;
+      border-radius:999px;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      font-size:18px;
+      cursor:pointer;
+    }
+
+    .sidebar-nav{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin-top:8px;
+    }
+
+    .sidebar-link{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:var(--radius-pill);
+      text-decoration:none;
+      font-size:13px;
+      color:var(--text-soft);
+      transition:all .18s ease;
+    }
+    .sidebar-link span.icon{
+      font-size:17px;
+      width:22px;
+      text-align:center;
+    }
+    .sidebar-link:hover{
+      background:var(--bg-card-soft);
+      color:var(--brand-primary-dark);
+    }
+    .sidebar-link.active{
+      background:var(--brand-primary);
+      color:#ffffff;
+      font-weight:600;
+      box-shadow:0 10px 24px rgba(0,188,212,0.45);
+    }
+
+    /* سلوك القائمة على الشاشات الصغيرة */
+    @media (max-width:992px){
+      .dashboard-sidebar{
+        position:fixed;
+        top:0;
+        right:0;
+        height:100vh;
+        max-width:80%;
+        width:260px;
+        border-radius:0 0 0 24px;
+        transform:translateX(100%);
+        transition:transform .25s ease;
+        z-index:1050;
+      }
+      .sidebar-close{
+        display:inline-flex;
+      }
+      .sidebar-backdrop{
+        position:fixed;
+        inset:0;
+        background:rgba(15,23,42,0.35);
+        z-index:1040;
+        display:none;
+      }
+      body.sidebar-open .dashboard-sidebar{
+        transform:translateX(0);
+      }
+      body.sidebar-open .sidebar-backdrop{
+        display:block;
+      }
+    }
+    @media (min-width:992px){
+      .sidebar-backdrop{display:none!important;}
+    }
+
+    /* عنوان الصفحة */
+    .page-title-section{margin-bottom:14px;}
+    .page-title{
+      font-size:20px;
+      font-weight:800;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin:0 0 4px;
+      color:#020617;
+    }
+    .page-title span:first-child{font-size:22px;}
+    .page-subtitle{
+      margin:0;
+      font-size:13px;
+      color:var(--text-soft);
+    }
+    @media (min-width:992px){
+      .page-title{font-size:22px;}
+      .page-subtitle{font-size:14px;}
+    }
+
+    /* بطاقات */
+    .ticket-card{
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(15,23,42,0.12);
+      border:1px solid rgba(226,232,240,0.95);
+      position:relative;
+      background:var(--bg-card);
+      margin-bottom:16px;
+    }
+    .ticket-header{
+      padding:14px 18px 14px;
+      position:relative;
+      color:#ffffff;
+    }
+    .ticket-header.turquoise{ background:#00BCD4; }
+    .ticket-header.purple{ background:#7C4DFF; }
+    .ticket-header.pink{ background:#FF6FB5; }
+    .ticket-header.yellow{ background:#FACC15; color:#3f3a1a; }
+
+    .ticket-title{
+      font-size:16px;
+      font-weight:800;
+      margin-bottom:4px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+    }
+    .ticket-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:4px 12px;
+      border-radius:var(--radius-pill);
+      font-size:12px;
+      font-weight:600;
+      background:#FFFFFF;
+      color:#111827;
+    }
+    .ticket-subtitle{
+      font-size:13px;
+      opacity:0.9;
+    }
+    .ticket-body{
+      padding:18px 18px 14px;
+      background:var(--bg-card);
+    }
+    .ticket-footer{
+      padding:12px 18px 14px;
+      background:var(--bg-card-soft);
+      border-top:1px dashed var(--border-soft);
+      display:flex;
+      justify-content:center;
+    }
+
+    .list-simple{
+      list-style:none;
+      margin:4px 0 0;
+      padding:0;
+      font-size:12px;
+      color:var(--text-soft);
+    }
+    .list-simple li{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:3px 0;
+      border-bottom:1px dashed rgba(148,163,184,0.2);
+    }
+    .list-simple li:last-child{
+      border-bottom:none;
+    }
+    .list-simple span:first-child{
+      max-width:65%;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .chip-soft{
+      padding:2px 7px;
+      border-radius:999px;
+      font-size:10px;
+      background:rgba(239,246,255,0.9);
+      border:1px solid rgba(191,219,254,0.9);
+      color:#1d4ed8;
+    }
+
+    .small-muted{
+      font-size:11px;
+      color:var(--text-soft);
+      margin-top:4px;
+    }
+
+    /* عناصر المحادثات */
+    .chat-item{
+      padding:12px;
+      border-radius:12px;
+      background:rgba(249,250,251,.9);
+      margin-bottom:10px;
+      cursor:pointer;
+      transition:all .2s;
+      border:1px solid transparent;
+    }
+    .chat-item:hover{
+      border-color:#7C4DFF;
+      box-shadow:0 8px 20px rgba(124,77,255,0.18);
+      background:rgba(248,250,252,1);
+    }
+    .chat-name{
+      font-weight:600;
+      margin-bottom:4px;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      font-size:13px;
+    }
+    .chat-preview{
+      font-size:12px;
+      color:#6b7280;
+      margin-bottom:4px;
+    }
+    .chat-time{
+      font-size:11px;
+      color:#9ca3af;
+    }
+
+    /* الحقول */
+    .form-control-custom,
+    .form-select-custom,
+    .form-textarea-custom{
+      width:100%;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid #e5e7eb;
+      font-family:"Tajawal",sans-serif;
+      font-size:14px;
+      outline:none;
+      transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+      background:#ffffff;
+    }
+    .form-textarea-custom{
+      min-height:110px;
+      resize:vertical;
+    }
+    .form-control-custom:focus,
+    .form-select-custom:focus,
+    .form-textarea-custom:focus{
+      border-color:#7C4DFF;
+      box-shadow:0 0 0 1px rgba(124,77,255,0.25);
+      background:#F9FAFF;
+    }
+
+    /* أزرار CTA */
+    .cta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:10px;
+    }
+    .cta-btn{
+      flex:1 1 140px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      padding:10px 16px;
+      border-radius:20px;
+      font-size:13px;
+      font-weight:600;
+      color:#fff;
+      text-decoration:none;
+      border:2px solid rgba(255,255,255,0.7);
+      box-shadow:0 10px 24px rgba(15,23,42,0.25);
+      transform:translateY(0);
+      transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      position:relative;
+      overflow:hidden;
+      cursor:pointer;
+    }
+    .cta-btn::after{
+      content:"";
+      position:absolute;
+      top:-40%;
+      right:-40%;
+      width:60%;
+      height:180%;
+      background:linear-gradient(120deg,rgba(255,255,255,0.0),rgba(255,255,255,0.35),rgba(255,255,255,0.0));
+      transform:translateX(0) rotate(-20deg);
+      opacity:0;
+      pointer-events:none;
+    }
+    .cta-btn:hover{
+      transform:translateY(-2px) scale(1.02);
+      box-shadow:0 14px 30px rgba(15,23,42,0.35);
+      filter:brightness(1.03);
+    }
+    .cta-btn:hover::after{
+      opacity:1;
+      animation:shine 0.8s forwards;
+    }
+    .cta-btn:active{
+      transform:translateY(0) scale(.99);
+      box-shadow:0 8px 18px rgba(15,23,42,0.25);
+    }
+    .cta-btn-primary{
+      background: var(--brand-secondary);
+    }
+    .cta-btn-secondary{
+      background: var(--brand-primary);
+    }
+    .cta-btn-tertiary{
+      background: var(--brand-accent-pink);
+    }
+
+    .cta-icon{
+      font-size:16px;
+    }
+    .cta-btn-pulse{
+      animation:pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes shine{
+      0%{transform:translateX(120%) rotate(-20deg);opacity:0;}
+      30%{opacity:1;}
+      100%{transform:translateX(-120%) rotate(-20deg);opacity:0;}
+    }
+    @keyframes pulseGlow{
+      0%,100%{box-shadow:0 10px 24px rgba(124,77,255,0.35);}
+      50%{box-shadow:0 14px 30px rgba(124,77,255,0.55);}
+    }
+
+    /* الفوتر */
+    .footer-note{
+      margin-top:16px;
+      font-size:11px;
+      color:var(--text-soft);
+      text-align:center;
+      padding: 12px 16px;
+      background: var(--bg-card-soft);
+      border-radius: 12px;
+    }
+    .footer-note span{
+      font-weight:600;
+      color:var(--brand-primary-dark);
+    }
+    .copy-footer{
+      margin-top:10px;
+      font-size:11px;
+      color:#94a3b8;
+      text-align:center;
+    }
+
+    @media (max-width:576px){
+      .dashboard-header{
+        gap:8px;
+      }
+      .ticket-header{padding:12px 14px;}
+      .ticket-body{padding:14px 14px 12px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- خلفية القائمة للجوال -->
+<div class="sidebar-backdrop"></div>
+
+<div class="dashboard-container">
+  <div class="dashboard-shell">
+
+    <!-- القائمة الجانبية -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">م</div>
+          <div class="sidebar-title">معمل سلمى</div>
+        </div>
+        <button class="sidebar-close" type="button">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="teacher-dashboard.html" class="sidebar-link">
+          <span class="icon">🏠</span><span>النظرة العامة</span>
+        </a>
+        <a href="teacher-management.html" class="sidebar-link">
+          <span class="icon">👩‍🏫</span><span>الإدارة التعليمية</span>
+        </a>
+        <a href="teacher-content.html" class="sidebar-link">
+          <span class="icon">📚</span><span>المحتوى والتقييم</span>
+        </a>
+        <a href="teacher-interactive.html" class="sidebar-link">
+          <span class="icon">🎯</span><span>التعلم التفاعلي</span>
+        </a>
+        <a href="teacher-add-question.html" class="sidebar-link">
+          <span class="icon">➕</span><span>إضافة الأسئلة</span>
+        </a>
+        <a href="teacher-analytics.html" class="sidebar-link">
+          <span class="icon">📊</span><span>التحليل والتقارير</span>
+        </a>
+        <a href="teacher-communication.html" class="sidebar-link active">
+          <span class="icon">🔔</span><span>التواصل</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="dashboard-main">
+      <div class="dashboard-wrapper">
+
+        <!-- الهيدر -->
+        <header class="dashboard-header">
+          <div class="brand-section">
+            <button class="sidebar-toggle" type="button">☰</button>
+            <div class="brand-logo">م</div>
+            <div class="brand-info">
+              <div class="brand-title">معمل سلمى - لوحة المعلمة</div>
+              <div class="brand-subtitle">إدارة التواصل والإشعارات مع الطالبات بسهولة</div>
+            </div>
+          </div>
+          <div class="user-section">
+            <div class="notification-wrapper">
+              <button class="icon-btn" type="button" id="notifToggle">
+                <span>🔔</span>
+                <span class="notification-badge">3</span>
+              </button>
+              <!-- نافذة الإشعارات المنبثقة -->
+              <div class="notification-panel" id="notifPanel">
+                <div class="notification-header">
+                  <div class="notification-title">آخر الإشعارات</div>
+                  <div class="notification-count">3 إشعارات</div>
+                </div>
+                <ul class="notification-list">
+                  <li class="notification-item">
+                    تم إرسال إشعار "اختبار الرياضيات غداً" للصف الرابع – أ.
+                    <div class="notification-meta">
+                      <span class="notification-tag">إشعار مرسل</span>
+                      <span>منذ ١٥ دقيقة</span>
+                    </div>
+                  </li>
+                  <li class="notification-item">
+                    رد جديد من الطالبة "سارة أحمد" في المحادثة.
+                    <div class="notification-meta">
+                      <span class="notification-tag">محادثة</span>
+                      <span>اليوم</span>
+                    </div>
+                  </li>
+                  <li class="notification-item">
+                    تم حفظ مسودة إشعار "نشاط العلوم الجديد".
+                    <div class="notification-meta">
+                      <span class="notification-tag">مسودة</span>
+                      <span>أمس</span>
+                    </div>
+                  </li>
+                </ul>
+                <div class="notification-footer">
+                  <a href="teacher-communication.html">عرض جميع الرسائل والإشعارات ▸</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="user-chip">
+              <div class="user-avatar">س</div>
+              <div class="user-info">
+                <div class="user-name">الأستاذة سلمى</div>
+                <div class="user-role">معلمة الرياضيات – الصف الخامس</div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- عنوان الصفحة -->
+        <section class="page-title-section">
+          <h1 class="page-title">
+            <span>🔔</span>
+            <span>التواصل والإشعارات – رسائل وتنبيهات مع الطالبات</span>
+          </h1>
+          <p class="page-subtitle">
+            من هذا القسم يمكنك متابعة الإشعارات المرسلة، المحادثات مع الطالبات، وإنشاء إشعارات جديدة للفصول المختلفة.
+          </p>
+        </section>
+
+        <!-- الصف الأول: الإشعارات المرسلة + المحادثات -->
+        <section style="margin-bottom:10px;">
+          <div class="row g-3">
+            <!-- الإشعارات المرسلة -->
+            <div class="col-12 col-lg-6">
+              <div class="ticket-card">
+                <div class="ticket-header purple">
+                  <div class="ticket-title">
+                    <span>الإشعارات المرسلة</span>
+                    <span class="ticket-badge">آخر التنبيهات</span>
+                  </div>
+                  <div class="ticket-subtitle">
+                    قائمة بأهم الإشعارات التي تم إرسالها مؤخراً للطالبات أو الفصول.
+                  </div>
+                </div>
+                <div class="ticket-body">
+                  <div style="padding:12px 0;border-bottom:1px solid #e5e7eb;margin-bottom:8px;">
+                    <div style="font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px;font-size:13px;">
+                      <span>🔔</span><span>اختبار الرياضيات غداً</span>
+                    </div>
+                    <div style="font-size:12px;color:#6b7280;">
+                      📅 2024-03-20 | 👥 الصف الرابع - أ
+                    </div>
+                  </div>
+
+                  <div style="padding:12px 0;border-bottom:1px solid #e5e7eb;margin-bottom:8px;">
+                    <div style="font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px;font-size:13px;">
+                      <span>🔔</span><span>نشاط العلوم الجديد</span>
+                    </div>
+                    <div style="font-size:12px;color:#6b7280;">
+                      📅 2024-03-19 | 👥 جميع الطالبات
+                    </div>
+                  </div>
+
+                  <div style="padding:12px 0;">
+                    <div style="font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px;font-size:13px;">
+                      <span>🔔</span><span>تذكير الواجب المنزلي</span>
+                    </div>
+                    <div style="font-size:12px;color:#6b7280;">
+                      📅 2024-03-18 | 👥 الصف الرابع - ب
+                    </div>
+                  </div>
+
+                  <p class="small-muted">
+                    * مستقبلاً يتم جلب هذه الإشعارات من جدول <strong>notifications</strong> مع إمكانية تصفية حسب الصف أو التاريخ.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- المحادثات -->
+            <div class="col-12 col-lg-6">
+              <div class="ticket-card">
+                <div class="ticket-header turquoise">
+                  <div class="ticket-title">
+                    <span>المحادثات</span>
+                    <span class="ticket-badge">رسائل الطالبات</span>
+                  </div>
+                  <div class="ticket-subtitle">
+                    نظرة سريعة على آخر المحادثات الفردية مع الطالبات.
+                  </div>
+                </div>
+                <div class="ticket-body">
+                  <div class="chat-item">
+                    <div class="chat-name">
+                      <span>💬</span><span>سارة أحمد</span>
+                    </div>
+                    <div class="chat-preview">أهلاً أستاذة، عندي سؤال عن الدرس الأخير...</div>
+                    <div class="chat-time">⏰ 10:30 ص</div>
+                  </div>
+
+                  <div class="chat-item">
+                    <div class="chat-name">
+                      <span>💬</span><span>فاطمة محمد</span>
+                    </div>
+                    <div class="chat-preview">شكراً على الشرح الرائع للدرس، فهمته بشكل أفضل.</div>
+                    <div class="chat-time">⏰ 09:15 ص</div>
+                  </div>
+
+                  <div class="chat-item">
+                    <div class="chat-name">
+                      <span>💬</span><span>نورة عبدالله</span>
+                    </div>
+                    <div class="chat-preview">ممكن مساعدة في حل واجب المسائل اللفظية؟</div>
+                    <div class="chat-time">⏰ أمس</div>
+                  </div>
+
+                  <p class="small-muted">
+                    * لاحقاً يمكن ربط كل عنصر محادثة بصفحة تفصيلية تعرض كامل سجل الرسائل مع الطالبة.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- إنشاء إشعار جديد -->
+        <section>
+          <div class="ticket-card">
+            <div class="ticket-header pink">
+              <div class="ticket-title">
+                <span>إنشاء إشعار جديد</span>
+                <span class="ticket-badge">رسالة إلى الطالبات</span>
+              </div>
+              <div class="ticket-subtitle">
+                أرسلي تنبيهاً سريعاً عن اختبار، واجب، نشاط جديد، أو أي تذكير مهم للفصول المستهدفة.
+              </div>
+            </div>
+            <div class="ticket-body">
+              <div class="mb-2">
+                <input type="text" class="form-control-custom" placeholder="📌 العنوان (مثال: اختبار قصير في الكسور غداً)">
+              </div>
+              <div class="mb-2">
+                <textarea class="form-textarea-custom" placeholder="📄 نص الرسالة (تفاصيل الاختبار أو الواجب، التعليمات، الوقت... )"></textarea>
+              </div>
+              <div class="mb-2">
+                <select class="form-select-custom">
+                  <option>👥 اختر المستهدفين</option>
+                  <option>جميع الطالبات</option>
+                  <option>الصف الرابع - أ</option>
+                  <option>الصف الرابع - ب</option>
+                  <option>الصف الخامس - أ</option>
+                  <option>الصف الخامس - ب</option>
+                </select>
+              </div>
+
+              <div class="cta-row">
+                <button type="button" class="cta-btn cta-btn-primary cta-btn-pulse">
+                  <span class="cta-icon">📤</span>
+                  <span>إرسال فوري</span>
+                </button>
+                <button type="button" class="cta-btn cta-btn-secondary">
+                  <span class="cta-icon">💾</span>
+                  <span>حفظ كمسودة</span>
+                </button>
+              </div>
+
+              <p class="small-muted">
+                * عند ربط الواجهة بقاعدة البيانات، يتم حفظ الإشعار في جدول <strong>notifications</strong> مع حالة (مرسل / مسودة) وربطه بالفصول المختارة.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- الفوتر -->
+        <div class="footer-note">
+          <span>معمل سلمى</span> – صُمّم قسم التواصل ليكون مركزاً موحداً للإشعارات، المحادثات، ورسائل التذكير؛
+          حتى تبقى قنوات التواصل مع الطالبات واضحة ومنظمة.
+        </div>
+
+        <footer class="copy-footer">
+          جميع الحقوق محفوظة للأستاذة سلمى العسيري © 2025.
+        </footer>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- سكربت فتح/إغلاق القائمة الجانبية + نافذة الإشعارات -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const body = document.body;
+    const toggle = document.querySelector('.sidebar-toggle');
+    const closeBtn = document.querySelector('.sidebar-close');
+    const backdrop = document.querySelector('.sidebar-backdrop');
+
+    function openSidebar() {
+      body.classList.add('sidebar-open');
+    }
+    function closeSidebar() {
+      body.classList.remove('sidebar-open');
+    }
+
+    if (toggle) toggle.addEventListener('click', openSidebar);
+    if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+    if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+    // إشعارات جرس التنبيه
+    const notifWrapper = document.querySelector('.notification-wrapper');
+    const notifToggle = document.getElementById('notifToggle');
+    const notifPanel = document.getElementById('notifPanel');
+
+    if (notifToggle && notifWrapper && notifPanel) {
+      notifToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        notifWrapper.classList.toggle('open');
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!notifWrapper.contains(e.target)) {
+          notifWrapper.classList.remove('open');
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
